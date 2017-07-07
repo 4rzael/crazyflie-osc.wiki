@@ -5,8 +5,13 @@ Here, you will find the OSC API documentation of the project.
 ### Client Module  
 #### routes prefix : /client  
 * `/add HOST PORT`  
+    * Asks the server to publish to a new OSC client
+    * `HOST` -> The IP address of the client
+    * `PORT` -> The port of the client
 * `/remove HOST PORT`  
-
+    * Removes an OSC client precedently added on the server
+    * `HOST` -> The IP address of the client
+    * `PORT` -> The port of the client
 ---
 
 ### Crazyflie Module  
