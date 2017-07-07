@@ -21,21 +21,32 @@ Here, you will find the OSC API documentation of the project.
 
 * `/{drone_id}/add RADIO_URI`
     * Connect to a drone through 2.4GHz radio.
-    * {drone_id} -> The ID of the drone to create. (Used later to access it)
-    * RADIO_URI -> the radio URI of the drone.
+    * `{drone_id}` -> The ID of the drone to create. (Used later to access it)
+    * `RADIO_URI` -> the radio URI of the drone.
 
 * `/{drone_id}/remove`
     * Disconnect and remove a drone.
-    * {drone_id} -> The ID of the drone to delete.
+    * `{drone_id}` -> The ID of the drone to delete.
 
 * `/{drone_id}/goal X Y Z YAW`
     * Sends a 3D waypoint to a drone.
-    * {drone_id} -> The ID of the drone to control.
-    * X Y Z -> The position, in meter, to go to.
-    * YAW -> The YAW rotation to achieve, in degrees.
-* `/{drone_id}/goal/stop`  
-* `/{drones}/emergency`  
+    * `{drone_id}` -> The ID of the drone to control.
+    * `X` `Y` `Z` -> The position, in meter, to go to.
+    * `YAW` -> The YAW rotation to achieve, in degrees.
+
+* `/{drone_id}/goal/stop`
+    * Stop sending goals to the drone.
+    * `{drone_id}` -> The ID of the drone.
+
+* `/{drones}/emergency`
+    * Sends an emergency signal to one/multiple drones. Cuts the engines and need a full restart (disconnect/reconnect) before working again
+    * `{drones}` : MULTIPLE (see path_arg appendix). Drones IDs to send emergencies to.
+
 * `/{drones}/lps/{nodes}/update_pos`  
+    * Refreshes the LPS nodes positions for one/multiple given drone(s)
+    * ##### Should not be useful
+    * `{drones}` : MULTIPLE (see path_arg appendix). Drones IDs to which we will refresh the LPS nodes positions.
+    * `{nodes}` : MULTIPLE (see path_arg appendix). Nodes IDs of which we refresh positions
 
 ---
 
