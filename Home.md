@@ -40,21 +40,31 @@ Here, you will find the OSC API documentation of the project.
 
 * `/{drones}/emergency`
     * Sends an emergency signal to one/multiple drones. Cuts the engines and need a full restart (disconnect/reconnect) before working again
-    * `{drones}` : MULTIPLE (see path_arg appendix). Drones IDs to send emergencies to.
+    * `{drones}` -> MULTIPLE (see path_arg appendix). Drones IDs to send emergencies to.
 
 * `/{drones}/lps/{nodes}/update_pos`  
     * Refreshes the LPS nodes positions for one/multiple given drone(s)
     * ##### Should not be useful
-    * `{drones}` : MULTIPLE (see path_arg appendix). Drones IDs to which we will refresh the LPS nodes positions.
-    * `{nodes}` : MULTIPLE (see path_arg appendix). Nodes IDs of which we refresh positions
+    * `{drones}` -> MULTIPLE (see path_arg appendix). Drones IDs to which we will refresh the LPS nodes positions.
+    * `{nodes}` -> MULTIPLE (see path_arg appendix). Nodes IDs of which we refresh positions.
 
 ---
 
 ### Lps Module  
 #### routes prefix : /lps  
-* `/set_node_number NODE_NUMBER`  
-* `/{node_id}/set_position X Y Z`  
+
+* `/set_node_number NODE_NUMBER`
+    * Set the number of LPS nodes in the current setup.
+    * `NODE_NUMBER` -> The number of LPS nodes.
+
+* `/{node_id}/set_position X Y Z`
+    * Set the position of a LPS node.
+    * `{node_id}` -> The ID of the LPS node of which we change the position. Starts at 0.
+    * `X` `Y` `Z` -> The 3D position, in meters.
+
 * `/{node_id}/reboot`  
+    * Reboot a LPS node.
+    * `{node_id}` -> The ID of the LPS node to reboot.
 
 ---
 
