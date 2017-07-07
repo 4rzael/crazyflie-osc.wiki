@@ -184,3 +184,19 @@ Every OSC client subscribed to the server will receive theses messages.
     * Send the content of a given variable in a log configuration started by a client, at a given rate (period).
     * `VALUE` -> The value of the given variable.
 
+---
+
+### Param Module
+#### routes prefix : `/param`
+
+* `/{drone_id}/toc JSON_VALUE`
+    * Send the PARAM TOC, if requested by a client.
+    * `JSON_VALUE` -> The JSON representation of the TOC.
+
+* `/{drone_id}/{toc_group} NAMES[]`
+    * Send the PARAM TOC variable, if requested by a client.
+    * `NAMES[]` -> Names of the variables in the group.
+
+* `/{drone_id}/{param_group}/{param_name} VALUE`
+    * Send the new value of a parameter when it is changed
+    * `VALUE` -> The new value of the given parameter
