@@ -4,16 +4,16 @@ Here, you will find the OSC API documentation of the project.
 
 ### Client Module  
 #### routes prefix : /client  
-* `/add`  
-* `/remove`  
+* `/add HOST PORT`  
+* `/remove HOST PORT`  
 
 ---
 
 ### Crazyflie Module  
 #### routes prefix : /crazyflie  
-* `/{drone_id}/add`  
+* `/{drone_id}/add RADIO_URI`  
 * `/{drone_id}/remove`  
-* `/{drone_id}/goal`  
+* `/{drone_id}/goal X Y Z YAW`  
 * `/{drone_id}/goal/stop`  
 * `/{drones}/emergency`  
 * `/{drones}/lps/{nodes}/update_pos`  
@@ -22,16 +22,16 @@ Here, you will find the OSC API documentation of the project.
 
 ### Lps Module  
 #### routes prefix : /lps  
-* `/set_node_number`  
-* `/{node_id}/set_position`  
+* `/set_node_number NODE_NUMBER`  
+* `/{node_id}/set_position X Y Z`  
 * `/{node_id}/reboot`  
 
 ---
 
 ### Log Module  
 #### routes prefix : /log  
-* `/{drones}/add`
-* `/{drones}/{log_name}/add_variable`
+* `/{drones}/add LOG_NAME`
+* `/{drones}/{log_name}/add_variable VARIABLE_NAME VARIABLE_TYPE`
 * `/{drones}/{log_name}/start`
 * `/{drones}/send_toc`
 * `/{drones}/send_toc/{toc variable}`
@@ -40,6 +40,6 @@ Here, you will find the OSC API documentation of the project.
 
 ### Param Module  
 #### routes prefix : /param  
-* `/{drones}/{param_group}/{param_name}/set`  
+* `/{drones}/{param_group}/{param_name}/set  VALUE`  
 * `/{drones}/send_toc`  
 * `/{drones}/send_toc/{toc_variable}`  
