@@ -3,7 +3,7 @@ Welcome to the crazyflie-osc wiki!
 Here, you will find the OSC API documentation of the project.
 
 ### Client Module  
-#### routes prefix : /client  
+#### routes prefix : `/client`
 
 * `/add HOST PORT`
     * Asks the server to publish to a new OSC client.
@@ -17,7 +17,7 @@ Here, you will find the OSC API documentation of the project.
 ---
 
 ### Crazyflie Module  
-#### routes prefix : /crazyflie  
+#### routes prefix : `/crazyflie`
 
 * `/{drone_id}/add RADIO_URI`
     * Connect to a drone through 2.4GHz radio.
@@ -44,14 +44,14 @@ Here, you will find the OSC API documentation of the project.
 
 * `/{drones}/lps/{nodes}/update_pos`  
     * Refreshes the LPS nodes positions for one/multiple given drone(s)
-    * ##### Should not be useful
+    * ###### Should not be useful
     * `{drones}` -> MULTIPLE (see path_arg appendix). Drones IDs to which we will refresh the LPS nodes positions.
     * `{nodes}` -> MULTIPLE (see path_arg appendix). Nodes IDs of which we refresh positions.
 
 ---
 
 ### Lps Module  
-#### routes prefix : /lps  
+#### routes prefix : `/lps`
 
 * `/set_node_number NODE_NUMBER`
     * Set the number of LPS nodes in the current setup.
@@ -59,6 +59,7 @@ Here, you will find the OSC API documentation of the project.
 
 * `/{node_id}/set_position X Y Z`
     * Set the position of a LPS node.
+    * ###### WARNING : Needs a connected drone.
     * `{node_id}` -> The ID of the LPS node of which we change the position. Starts at 0.
     * `X` `Y` `Z` -> The 3D position, in meters.
 
@@ -69,17 +70,60 @@ Here, you will find the OSC API documentation of the project.
 ---
 
 ### Log Module  
-#### routes prefix : /log  
-* `/{drones}/add LOG_NAME`
+#### routes prefix : `/log`
+
+###### NOTE : See crazyflie2 documentation for logging.
+
+###### NOTE : every `{drones}` is a multiple path argument. See path_arg appendix.
+
+* `/{drones}/add LOG_NAME LOG_MILLIS_PERIOD`
+    * Add a log configuration to one/multiple drone(s).
+    * `{drones}` -> The drone ID(s) of which we add the log config to.
+    * `LOG_NAME` -> The name of the log config to add.
+    * `LOG_MILLIS_PERIOD` -> The period (in milliseconds) of the logging configuration. Must be a multiple of 10.
+
 * `/{drones}/{log_name}/add_variable VARIABLE_NAME VARIABLE_TYPE`
+    * Add a variable to the log configuration.
+    * `{drones}` -> Drone ID(s).
+    * `{log_name}` -> The log configuration name.
+    * `VARIABLE_NAME` -> The name of the variable to add (Warning: full name. example: `kalman.stateX`).
+    * `VARIABLE_TYPE` -> The type of the variable to add.
+
 * `/{drones}/{log_name}/start`
+    * Start a log configuration.
+    * `{drones}` -> Drone ID(s).
+    * `{log_name}` -> The log configuration name.
+
 * `/{drones}/send_toc`
-* `/{drones}/send_toc/{toc variable}`
+    * Send the LOG TOC (Table of Content) as a JSON string
+    * `{drones}` -> Drone ID(s).
+
+* `/{drones}/send_toc/{toc_group}`
+    * Send one group of the LOG TOC (Table of Content) as an array of (incomplete) variable name.
+    * `{drones}` -> Drone ID(s).
+    * `{toc_group}` -> The toc group to retreive.
 
 ---
 
 ### Param Module  
-#### routes prefix : /param  
+#### routes prefix : `/param`
+
+###### NOTE : See crazyflie2 documentation for parameters.
+
+###### NOTE : every `{drones}` is a multiple path argument. See path_arg appendix.
+
 * `/{drones}/{param_group}/{param_name}/set  VALUE`  
+    * Set the value of a parameter 
+    * `{drones}` -> Drone ID(s) of which we send the parameters.
+    * `{param_group}` -> The name of the group of the parameter.
+    * `{param_name}` -> The name of the parameter.
+    * `VALUE` -> The value to set the parameter to.
+
 * `/{drones}/send_toc`  
+    * Send the PARAM TOC (Table of Content) as a JSON string
+    * `{drones}` -> Drone ID(s)
+
 * `/{drones}/send_toc/{toc_variable}`  
+    * Send one group of the PARAM TOC (Table of Content) as an array of (incomplete) variable name.
+    * `{drones}` -> Drone ID(s)
+    * `{toc_group}` -> The toc group to retreive.
