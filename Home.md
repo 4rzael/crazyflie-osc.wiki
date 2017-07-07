@@ -127,3 +127,20 @@ Here, you will find the OSC API documentation of the project.
     * Send one group of the PARAM TOC (Table of Content) as an array of (incomplete) variable name.
     * `{drones}` -> Drone ID(s)
     * `{toc_group}` -> The toc group to retreive.
+
+---
+
+## PATH_ARG APPENDIX
+
+When a variable is given with theses characters surrounding it : `{ }`, it is a path argument.
+In order to set it, change the path you send the message to.
+For example, with the path `/test/{test_id}/hello`, sending to `/test/42/hello` will set the `test_id` variable to 42.
+
+### Multiple path_arg arguments
+
+Some path arguments are described as *multiple*. This means you can pass an array of values to it.
+Examples below, for the path `/test/{multiple_arg_test_id}/bye` : 
+
+* Sending to `/test/42/bye` will set the `multiple_arg_test_id` variable to [42]
+* Sending to `/test/42;5;3/bye` will set the `multiple_arg_test_id` variable to [42, 5, 3]
+* Sending to `/test/*/bye` will set the `multiple_arg_test_id` variable to an array containing every possible correct values for this argument.
