@@ -4,11 +4,13 @@ Here, you will find the OSC API documentation of the project.
 
 ### Client Module  
 #### routes prefix : /client  
-* `/add HOST PORT`  
+
+* `/add HOST PORT`
     * Asks the server to publish to a new OSC client
     * `HOST` -> The IP address of the client
     * `PORT` -> The port of the client
-* `/remove HOST PORT`  
+
+* `/remove HOST PORT`
     * Removes an OSC client precedently added on the server
     * `HOST` -> The IP address of the client
     * `PORT` -> The port of the client
@@ -16,8 +18,16 @@ Here, you will find the OSC API documentation of the project.
 
 ### Crazyflie Module  
 #### routes prefix : /crazyflie  
-* `/{drone_id}/add RADIO_URI`  
-* `/{drone_id}/remove`  
+
+* `/{drone_id}/add RADIO_URI`
+    * Connect to a drone through 2.4GHz radio.
+    * {drone_id} -> The ID of the drone to create. (Used later to access it)
+    * RADIO_URI -> the radio URI of the drone
+
+* `/{drone_id}/remove`
+   * Disconnect and remove a drone.
+   * {drone_id} -> The ID of the drone to delete.
+
 * `/{drone_id}/goal X Y Z YAW`  
 * `/{drone_id}/goal/stop`  
 * `/{drones}/emergency`  
