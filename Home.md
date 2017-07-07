@@ -6,14 +6,14 @@ Here, you will find the OSC API documentation of the project.
 #### routes prefix : /client  
 
 * `/add HOST PORT`
-    * Asks the server to publish to a new OSC client
-    * `HOST` -> The IP address of the client
-    * `PORT` -> The port of the client
+    * Asks the server to publish to a new OSC client.
+    * `HOST` -> The IP address of the client.
+    * `PORT` -> The port of the client.
 
 * `/remove HOST PORT`
-    * Removes an OSC client precedently added on the server
-    * `HOST` -> The IP address of the client
-    * `PORT` -> The port of the client
+    * Removes an OSC client precedently added on the server.
+    * `HOST` -> The IP address of the client.
+    * `PORT` -> The port of the client.
 ---
 
 ### Crazyflie Module  
@@ -22,13 +22,17 @@ Here, you will find the OSC API documentation of the project.
 * `/{drone_id}/add RADIO_URI`
     * Connect to a drone through 2.4GHz radio.
     * {drone_id} -> The ID of the drone to create. (Used later to access it)
-    * RADIO_URI -> the radio URI of the drone
+    * RADIO_URI -> the radio URI of the drone.
 
 * `/{drone_id}/remove`
-   * Disconnect and remove a drone.
-   * {drone_id} -> The ID of the drone to delete.
+    * Disconnect and remove a drone.
+    * {drone_id} -> The ID of the drone to delete.
 
-* `/{drone_id}/goal X Y Z YAW`  
+* `/{drone_id}/goal X Y Z YAW`
+    * Sends a 3D waypoint to a drone.
+    * {drone_id} -> The ID of the drone to control.
+    * X Y Z -> The position, in meter, to go to.
+    * YAW -> The YAW rotation to achieve, in degrees.
 * `/{drone_id}/goal/stop`  
 * `/{drones}/emergency`  
 * `/{drones}/lps/{nodes}/update_pos`  
