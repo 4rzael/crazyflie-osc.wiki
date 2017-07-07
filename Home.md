@@ -2,6 +2,8 @@ Welcome to the crazyflie-osc wiki!
 
 Here, you will find the OSC API documentation of the project.
 
+## Listening routes
+
 ### Client Module  
 #### routes prefix : `/client`
 
@@ -95,11 +97,11 @@ Here, you will find the OSC API documentation of the project.
     * `{log_name}` -> The log configuration name.
 
 * `/{drones}/send_toc`
-    * Send the LOG TOC (Table of Content) as a JSON string
+    * Request the LOG TOC (Table of Content) as a JSON string
     * `{drones}` -> Drone ID(s).
 
 * `/{drones}/send_toc/{toc_group}`
-    * Send one group of the LOG TOC (Table of Content) as an array of (incomplete) variable name.
+    * Request one group of the LOG TOC (Table of Content) as an array of (incomplete) variable name.
     * `{drones}` -> Drone ID(s).
     * `{toc_group}` -> The toc group to retreive.
 
@@ -120,17 +122,17 @@ Here, you will find the OSC API documentation of the project.
     * `VALUE` -> The value to set the parameter to.
 
 * `/{drones}/send_toc`  
-    * Send the PARAM TOC (Table of Content) as a JSON string
+    * Request the PARAM TOC (Table of Content) as a JSON string
     * `{drones}` -> Drone ID(s)
 
 * `/{drones}/send_toc/{toc_variable}`  
-    * Send one group of the PARAM TOC (Table of Content) as an array of (incomplete) variable name.
+    * Request one group of the PARAM TOC (Table of Content) as an array of (incomplete) variable name.
     * `{drones}` -> Drone ID(s)
-    * `{toc_group}` -> The toc group to retreive.
+    * `{toc_group}` -> The toc group to retrieve.
 
 ---
 
-## PATH_ARG APPENDIX
+### PATH_ARG APPENDIX
 
 When a variable is given with theses characters surrounding it : `{ }`, it is a path argument.
 In order to set it, change the path you send the message to.
@@ -144,3 +146,41 @@ Examples below, for the path `/test/{multiple_arg_test_id}/bye` :
 * Sending to `/test/42/bye` will set the `multiple_arg_test_id` variable to [42]
 * Sending to `/test/42;5;3/bye` will set the `multiple_arg_test_id` variable to [42, 5, 3]
 * Sending to `/test/*/bye` will set the `multiple_arg_test_id` variable to an array containing every possible correct values for this argument.
+
+---
+
+## Publishing routes : 
+
+Every OSC client subscribed to the server will receive theses messages.
+
+### Log Module
+#### routes prefix : `/log`
+
+#### Default publishes :
+
+* `/{drone_id}/position X Y Z`
+    * Send the real position of the drone.
+    * `X` `Y` `Z` -> Position in meters
+
+* `/{drone_id}/battery BATTERY_VOLTAGE`
+    * Send the current voltage of the battery. Can be used to get battery percentage left.
+    * `BATTERY_VOLTAGE` -> Battery voltage, in Volts
+
+#### Other publishes : 
+
+* `/{drone_id}/toc JSON_VALUE`
+    * Send the LOG TOC, if requested by a client.
+    * `JSON_VALUE` -> The JSON representation of the TOC.
+
+* `/{drone_id}/{toc_group} NAMES[]`
+    * Send the LOG TOC variable, if requested by a client.
+    * `NAMES[]` -> Names of the variables in the group.
+
+* `/{drone_id}/{log_name} VALUES[]`
+    * Send the content of a log configuration started by a client, at a given rate (period).
+    * `VALUES[]` -> Values of the variables in the log configuration, in the given order.
+
+* `/{drone_id}/{log_name}/{variable_name} VALUE`
+    * Send the content of a given variable in a log configuration started by a client, at a given rate (period).
+    * `VALUE` -> The value of the given variable.
+
