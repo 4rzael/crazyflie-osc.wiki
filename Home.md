@@ -153,6 +153,22 @@ Examples below, for the path `/test/{multiple_arg_test_id}/bye` :
 
 Every OSC client subscribed to the server will receive theses messages.
 
+### Crazyflie Module
+#### routes prefix : `/crazyflie`
+
+* `/{drone_id}/connection SUCCESS`
+    * Send this message on drone connection
+    * `SUCCESS` -> Wether the connection succeeded or failed (boolean)
+
+* `/{drone_id}/disconnection`
+    * Send this message on drone disconnection
+    * No payload
+
+* `/{drone_id}/link_quality QUALITY`
+    * Send the current link quality
+    * `QUALITY` -> the quality of the radio link in percentage of ping successes. (float, 0-100)
+
+
 ### Log Module
 #### routes prefix : `/log`
 
