@@ -178,6 +178,10 @@ Every OSC client subscribed to the server will receive theses messages.
     * Send the real position of the drone.
     * `X` `Y` `Z` -> Position in meters
 
+* `/{drone_id}/rpy ROLL PITCH YAW`
+    * Send the real rotation of the drone as a Roll/Pitch/Yaw combination.
+    * `ROLL` `PITCH` `YAW` -> Angles in degrees (float)
+
 * `/{drone_id}/battery BATTERY_VOLTAGE`
     * Send the current voltage of the battery. Can be used to get battery percentage left.
     * `BATTERY_VOLTAGE` -> Battery voltage, in Volts
