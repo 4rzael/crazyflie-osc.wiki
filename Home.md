@@ -130,6 +130,10 @@ Here, you will find the OSC API documentation of the project.
     * `{drones}` -> Drone ID(s)
     * `{toc_group}` -> The toc group to retrieve.
 
+* `/{drones}/get_all_values`  
+    * Request the server to send every param variables and their values.
+    * `{drones}` -> Drone ID(s)
+
 ---
 
 ### PATH_ARG APPENDIX
